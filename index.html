@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café du Paradis — A Little Taste of Paradise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7EF;
+    --beige:#EFE1C7;
+    --sage:#94A587;
+    --sage-dark:#59684C;
+    --brown:#4A3324;
+    --brown-deep:#2E1F16;
+    --brown-light:#8B5E3C;
+    --gold:#C9A15C;
+    --gold-soft:#DCC08A;
+    --rose:#C48B87;
+    --ink:#3A2A1E;
+    --shadow: 0 20px 50px -20px rgba(46,31,22,0.35);
+    --ease: cubic-bezier(.22,.9,.32,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+    font-weight:300;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4,.serif{font-family:'Fraunces', serif;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1220px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--gold-soft); color:var(--brown-deep);}
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Botanical divider signature ---------- */
+  .sprig{display:flex;justify-content:center;align-items:center;margin:0 auto;opacity:0.85;}
+  .sprig svg{width:180px;height:auto;}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.9s var(--ease), transform 0.9s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-delay-1{transition-delay:0.12s;}
+  .reveal-delay-2{transition-delay:0.24s;}
+  .reveal-delay-3{transition-delay:0.36s;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    padding:26px 0;
+    transition: all 0.45s var(--ease);
+  }
+  header.scrolled{
+    padding:14px 0;
+    background:rgba(251,247,239,0.86);
+    backdrop-filter:blur(14px) saturate(1.1);
+    box-shadow:0 8px 30px -18px rgba(46,31,22,0.25);
+    border-bottom:1px solid rgba(74,51,36,0.08);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;
+    letter-spacing:0.5px;
+    color:var(--cream);
+    display:flex; flex-direction:column; line-height:1;
+    transition:color 0.45s var(--ease);
+  }
+  .logo small{
+    font-family:'Jost', sans-serif;
+    font-size:0.55rem;
+    letter-spacing:4px;
+    font-weight:400;
+    opacity:0.8;
+    margin-top:4px;
+    text-transform:uppercase;
+  }
+  header.scrolled .logo{color:var(--brown-deep);}
+  .nav-links{display:flex;gap:38px;}
+  .nav-links a{
+    font-size:0.82rem;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    color:var(--cream);
+    position:relative;
+    padding-bottom:4px;
+    transition:color 0.4s;
+  }
+  header.scrolled .nav-links a{color:var(--brown);}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+    transition:width 0.35s var(--ease);
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--gold);
+    padding:10px 22px;
+    font-size:0.78rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--cream) !important;
+    border-radius:2px;
+    transition:all 0.4s var(--ease);
+  }
+  header.scrolled .nav-cta{color:var(--brown-deep) !important; border-color:var(--brown-light);}
+  .nav-cta:hover{background:var(--gold); color:var(--brown-deep) !important; border-color:var(--gold);}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:1001;}
+  .burger span{width:26px;height:1px;background:var(--cream); transition:all 0.3s;}
+  header.scrolled .burger span{background:var(--brown-deep);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; height:100vh; min-height:640px;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(46,31,22,0.35) 0%, rgba(46,31,22,0.55) 60%, rgba(46,31,22,0.75) 100%),
+      url('https://images.unsplash.com/photo-1772119044027-04e80adeda6b?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+    transform:scale(1.08);
+    animation:heroZoom 18s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom{ to{ transform:scale(1); } }
+  .hero-content{position:relative; z-index:2; color:var(--cream); padding:0 24px;}
+  .hero-eyebrow{
+    font-size:0.78rem; letter-spacing:5px; text-transform:uppercase; color:var(--gold-soft);
+    margin-bottom:22px; opacity:0; animation:fadeUp 1s var(--ease) 0.3s forwards;
+  }
+  .hero h1{
+    font-size:clamp(3rem, 8vw, 6.4rem);
+    font-weight:400;
+    line-height:1.02;
+    letter-spacing:0.5px;
+    opacity:0; animation:fadeUp 1.1s var(--ease) 0.55s forwards;
+  }
+  .hero h1 em{font-style:italic; font-weight:300; color:var(--gold-soft);}
+  .hero-tagline{
+    margin-top:24px;
+    font-family:'Fraunces', serif; font-style:italic; font-weight:300;
+    font-size:1.3rem; color:var(--beige);
+    opacity:0; animation:fadeUp 1.1s var(--ease) 0.8s forwards;
+  }
+  .hero-buttons{
+    margin-top:44px; display:flex; gap:20px; justify-content:center; flex-wrap:wrap;
+    opacity:0; animation:fadeUp 1.1s var(--ease) 1.05s forwards;
+  }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(22px);} to{opacity:1; transform:translateY(0);} }
+  .btn{
+    display:inline-block; padding:15px 34px; font-size:0.82rem; letter-spacing:1.8px; text-transform:uppercase;
+    border-radius:2px; transition:all 0.4s var(--ease); cursor:pointer; border:1px solid transparent;
+  }
+  .btn-gold{background:var(--gold); color:var(--brown-deep);}
+  .btn-gold:hover{background:var(--gold-soft); transform:translateY(-2px); box-shadow:0 14px 26px -10px rgba(201,161,92,0.55);}
+  .btn-outline{border-color:rgba(251,247,239,0.6); color:var(--cream);}
+  .btn-outline:hover{background:rgba(251,247,239,0.12); border-color:var(--cream);}
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    color:var(--beige); font-size:0.68rem; letter-spacing:3px; text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:10px; z-index:2;
+    opacity:0; animation:fadeUp 1s var(--ease) 1.3s forwards;
+  }
+  .scroll-cue .line{width:1px; height:38px; background:linear-gradient(var(--gold-soft), transparent); animation:scrollLine 2s ease-in-out infinite;}
+  @keyframes scrollLine{ 0%{opacity:0.2;} 50%{opacity:1;} 100%{opacity:0.2;} }
+
+  /* ---------- Section basics ---------- */
+  section{padding:130px 0; position:relative;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 64px;}
+  .eyebrow{
+    font-size:0.76rem; letter-spacing:4px; text-transform:uppercase; color:var(--sage-dark);
+    margin-bottom:16px; display:inline-block;
+  }
+  .section-head h2{font-size:clamp(2.2rem, 4.2vw, 3.1rem); font-weight:400; color:var(--brown-deep); margin-bottom:18px;}
+  .section-head p{color:var(--brown-light); font-size:1.02rem; max-width:520px; margin:0 auto;}
+
+  /* ---------- Our Story ---------- */
+  .story{background:var(--beige);}
+  .story-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;}
+  .story-images{position:relative; height:520px;}
+  .story-images img{
+    position:absolute; border-radius:4px; object-fit:cover; box-shadow:var(--shadow);
+  }
+  .story-img-1{width:70%; height:74%; top:0; left:0; z-index:2;}
+  .story-img-2{width:52%; height:56%; bottom:0; right:0; z-index:3; border:8px solid var(--cream);}
+  .story-text .eyebrow{color:var(--sage-dark);}
+  .story-text h2{font-size:clamp(2rem,3.6vw,2.8rem); font-weight:400; color:var(--brown-deep); margin-bottom:22px; line-height:1.15;}
+  .story-text p{color:var(--brown); margin-bottom:18px; font-size:1.02rem;}
+  .story-text p em{font-family:'Fraunces',serif; color:var(--sage-dark);}
+  .story-signature{margin-top:30px; font-family:'Fraunces', serif; font-style:italic; font-size:1.2rem; color:var(--brown-light);}
+
+  /* ---------- Signature Drinks ---------- */
+  .signatures{background:var(--brown-deep); color:var(--cream);}
+  .signatures .section-head h2{color:var(--cream);}
+  .signatures .eyebrow{color:var(--gold-soft);}
+  .signatures .section-head p{color:var(--beige);}
+  .sig-scroll{
+    display:flex; gap:26px; overflow-x:auto; padding:12px 4px 30px;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+  }
+  .sig-scroll::-webkit-scrollbar{height:6px;}
+  .sig-scroll::-webkit-scrollbar-thumb{background:var(--gold); border-radius:10px;}
+  .sig-scroll::-webkit-scrollbar-track{background:rgba(251,247,239,0.08);}
+  .sig-card{
+    scroll-snap-align:start; min-width:270px; max-width:270px;
+    background:rgba(251,247,239,0.04);
+    border:1px solid rgba(220,192,138,0.22);
+    border-radius:6px; overflow:hidden;
+    transition:transform 0.5s var(--ease), border-color 0.5s;
+  }
+  .sig-card:hover{transform:translateY(-10px); border-color:var(--gold);}
+  .sig-card-img{height:210px; overflow:hidden;}
+  .sig-card-img img{width:100%; height:100%; object-fit:cover; transition:transform 0.7s var(--ease);}
+  .sig-card:hover .sig-card-img img{transform:scale(1.1);}
+  .sig-card-body{padding:22px 22px 26px;}
+  .sig-card-body h3{font-size:1.2rem; font-weight:500; margin-bottom:8px;}
+  .sig-card-body p{font-size:0.88rem; color:var(--beige); opacity:0.85; margin-bottom:14px;}
+  .sig-price{font-family:'Fraunces', serif; font-style:italic; color:var(--gold-soft); font-size:1.05rem;}
+
+  /* ---------- Menu ---------- */
+  .menu{background:var(--cream);}
+  .menu-filters{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:56px;}
+  .filter-btn{
+    padding:10px 22px; font-size:0.78rem; letter-spacing:1.4px; text-transform:uppercase;
+    border:1px solid var(--brown-light); border-radius:30px; color:var(--brown); background:transparent;
+    cursor:pointer; transition:all 0.35s var(--ease);
+  }
+  .filter-btn:hover{border-color:var(--gold); color:var(--brown-deep);}
+  .filter-btn.active{background:var(--brown-deep); color:var(--cream); border-color:var(--brown-deep);}
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:26px;
+  }
+  .menu-item{
+    display:none; opacity:0; transform:translateY(14px);
+    background:#fff; border:1px solid rgba(74,51,36,0.08); border-radius:6px;
+    padding:26px 26px; transition:opacity 0.5s var(--ease), transform 0.5s var(--ease), box-shadow 0.4s, border-color 0.4s;
+  }
+  .menu-item.show{display:block; opacity:1; transform:translateY(0);}
+  .menu-item:hover{box-shadow:0 18px 40px -22px rgba(74,51,36,0.35); border-color:var(--gold-soft);}
+  .menu-item-top{display:flex; justify-content:space-between; align-items:baseline; gap:14px; margin-bottom:8px;}
+  .menu-item-top h4{font-size:1.12rem; font-weight:500; color:var(--brown-deep);}
+  .menu-item-price{font-family:'Fraunces', serif; font-style:italic; color:var(--sage-dark); white-space:nowrap;}
+  .menu-item p{font-size:0.88rem; color:var(--brown-light);}
+  .tag{
+    display:inline-block; font-size:0.62rem; letter-spacing:1px; text-transform:uppercase;
+    color:var(--sage-dark); border:1px solid var(--sage); border-radius:20px; padding:2px 9px; margin-top:10px;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery{background:var(--beige);}
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:150px; gap:14px;
+  }
+  .gallery-item{position:relative; overflow:hidden; border-radius:4px; cursor:pointer;}
+  .gallery-item img{width:100%; height:100%; object-fit:cover; transition:transform 0.7s var(--ease);}
+  .gallery-item:hover img{transform:scale(1.14);}
+  .gallery-item::after{
+    content:attr(data-caption);
+    position:absolute; inset:auto 0 0 0; padding:16px 14px 12px;
+    font-family:'Fraunces', serif; font-style:italic; font-size:0.92rem; color:var(--cream);
+    background:linear-gradient(0deg, rgba(46,31,22,0.85), transparent);
+    opacity:0; transform:translateY(10px); transition:all 0.4s var(--ease);
+  }
+  .gallery-item:hover::after{opacity:1; transform:translateY(0);}
+  .g-tall{grid-row:span 2;}
+  .g-wide{grid-column:span 2;}
+
+  /* ---------- Reviews ---------- */
+  .reviews{background:var(--cream); text-align:center;}
+  .review-track{position:relative; max-width:720px; margin:0 auto; min-height:220px;}
+  .review-slide{
+    position:absolute; inset:0; opacity:0; transform:translateY(16px);
+    transition:opacity 0.6s var(--ease), transform 0.6s var(--ease); pointer-events:none;
+  }
+  .review-slide.active{opacity:1; transform:translateY(0); pointer-events:auto; position:relative;}
+  .quote-mark{font-family:'Fraunces', serif; font-size:3.4rem; color:var(--gold); line-height:1; margin-bottom:6px;}
+  .review-slide p{font-family:'Fraunces', serif; font-style:italic; font-size:1.35rem; color:var(--brown-deep); line-height:1.55; margin-bottom:22px;}
+  .review-name{font-size:0.85rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--sage-dark);}
+  .review-stars{color:var(--gold); letter-spacing:3px; margin-bottom:14px;}
+  .review-dots{display:flex; justify-content:center; gap:10px; margin-top:38px;}
+  .review-dots span{
+    width:8px; height:8px; border-radius:50%; background:rgba(74,51,36,0.2); cursor:pointer; transition:all 0.35s;
+  }
+  .review-dots span.active{background:var(--gold); transform:scale(1.25);}
+
+  /* ---------- Reservations ---------- */
+  .reservations{background:var(--sage-dark); color:var(--cream);}
+  .res-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;}
+  .res-text .eyebrow{color:var(--gold-soft);}
+  .res-text h2{font-size:clamp(2rem,3.6vw,2.8rem); font-weight:400; margin-bottom:20px;}
+  .res-text p{color:var(--beige); margin-bottom:16px;}
+  .res-facts{margin-top:30px; display:flex; flex-direction:column; gap:12px;}
+  .res-facts div{display:flex; gap:14px; font-size:0.92rem; color:var(--beige);}
+  .res-facts b{color:var(--gold-soft); font-family:'Fraunces', serif; font-style:italic; min-width:110px;}
+  form.res-form{
+    background:rgba(251,247,239,0.06); border:1px solid rgba(220,192,138,0.28);
+    padding:40px; border-radius:8px; backdrop-filter:blur(6px);
+  }
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .field{display:flex; flex-direction:column; gap:7px; margin-bottom:16px;}
+  .field label{font-size:0.7rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-soft);}
+  .field input, .field select, .field textarea{
+    background:rgba(251,247,239,0.08); border:1px solid rgba(251,247,239,0.25); border-radius:3px;
+    padding:12px 14px; color:var(--cream); font-family:'Jost', sans-serif; font-size:0.92rem;
+    transition:border-color 0.3s, background 0.3s;
+  }
+  .field input::placeholder, .field textarea::placeholder{color:rgba(251,247,239,0.45);}
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--gold); background:rgba(251,247,239,0.13);
+  }
+  .field select option{color:var(--brown-deep);}
+  .res-submit{
+    width:100%; padding:15px; background:var(--gold); color:var(--brown-deep); border:none;
+    font-size:0.82rem; letter-spacing:1.8px; text-transform:uppercase; border-radius:3px; cursor:pointer;
+    transition:all 0.4s var(--ease); font-family:'Jost',sans-serif; font-weight:500;
+  }
+  .res-submit:hover{background:var(--gold-soft); transform:translateY(-2px);}
+  .res-confirm{
+    display:none; text-align:center; padding:30px 10px;
+  }
+  .res-confirm.show{display:block;}
+  .res-confirm .sprig svg{width:120px;}
+  .res-confirm h3{font-family:'Fraunces',serif; font-weight:400; font-size:1.5rem; margin:14px 0 8px; color:var(--cream);}
+  .res-confirm p{color:var(--beige); font-size:0.92rem;}
+
+  /* ---------- Visit Us ---------- */
+  .visit{background:var(--cream);}
+  .visit-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px;}
+  .visit-map{
+    border-radius:6px; overflow:hidden; min-height:420px; position:relative;
+    background:
+      linear-gradient(160deg, var(--beige), var(--sage) 140%);
+  }
+  .visit-map .pin{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-100%);
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .visit-map .pin-dot{
+    width:18px; height:18px; border-radius:50% 50% 50% 0; background:var(--brown-deep); transform:rotate(-45deg);
+    box-shadow:0 0 0 6px rgba(74,51,36,0.14);
+    animation:pinPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pinPulse{ 0%,100%{box-shadow:0 0 0 6px rgba(74,51,36,0.14);} 50%{box-shadow:0 0 0 12px rgba(74,51,36,0.05);} }
+  .visit-map-label{margin-top:14px; font-family:'Fraunces',serif; font-style:italic; color:var(--brown-deep); background:rgba(251,247,239,0.85); padding:6px 16px; border-radius:20px; font-size:0.92rem;}
+  .visit-info{display:flex; flex-direction:column; justify-content:center; gap:34px;}
+  .visit-block h4{
+    font-size:0.75rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--sage-dark); margin-bottom:12px;
+  }
+  .visit-block p{color:var(--brown); font-size:1rem; margin-bottom:4px;}
+  .visit-hours{display:flex; justify-content:space-between; max-width:320px; font-size:0.92rem; color:var(--brown); padding:5px 0; border-bottom:1px dashed rgba(74,51,36,0.15);}
+  .visit-social{display:flex; gap:16px; margin-top:6px;}
+  .visit-social a{
+    width:38px; height:38px; border:1px solid var(--brown-light); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:0.9rem; color:var(--brown-light);
+    transition:all 0.35s var(--ease);
+  }
+  .visit-social a:hover{background:var(--brown-deep); color:var(--cream); border-color:var(--brown-deep);}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--brown-deep); color:var(--beige); padding:80px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:50px; margin-bottom:60px;}
+  .footer-brand .logo{color:var(--cream); margin-bottom:14px;}
+  .footer-brand p{font-size:0.92rem; color:var(--beige); opacity:0.8; max-width:280px;}
+  footer h5{font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold-soft); margin-bottom:18px;}
+  footer ul li{margin-bottom:10px;}
+  footer ul li a{font-size:0.9rem; color:var(--beige); opacity:0.85; transition:all 0.3s;}
+  footer ul li a:hover{opacity:1; color:var(--gold-soft); padding-left:4px;}
+  .footer-bottom{
+    border-top:1px solid rgba(220,192,138,0.18); padding-top:26px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;
+    font-size:0.8rem; color:rgba(239,225,199,0.6);
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 940px){
+    .story-grid, .res-grid, .visit-grid{grid-template-columns:1fr;}
+    .story-images{height:380px; margin-bottom:20px;}
+    .gallery-grid{grid-template-columns:repeat(2, 1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr; row-gap:40px;}
+  }
+  @media (max-width: 760px){
+    .nav-links, .nav-cta{
+      position:fixed; top:0; right:0; height:100vh; width:min(78vw,320px);
+      background:var(--brown-deep); flex-direction:column; justify-content:center; align-items:flex-start;
+      padding:100px 40px; gap:26px; transform:translateX(100%); transition:transform 0.5s var(--ease);
+      z-index:1000;
+    }
+    .nav-links a, .nav-cta{color:var(--cream) !important;}
+    .nav-links.open{transform:translateX(0);}
+    .burger{display:flex;}
+    header.scrolled .burger span, .burger span{background:var(--cream);}
+    header:not(.scrolled) .burger span{background:var(--cream);}
+    section{padding:90px 0;}
+    .gallery-grid{grid-template-columns:1fr 1fr; grid-auto-rows:130px;}
+    .g-wide{grid-column:span 2;}
+    form.res-form{padding:26px;}
+    .form-row{grid-template-columns:1fr;}
+  }
+  @media (max-width:480px){
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .hero-buttons{flex-direction:column; width:100%;}
+    .hero-buttons .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#hero" class="logo">Café du Paradis <small>Paris · Est. 2014</small></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#signatures">Signatures</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+      <a href="#reservations" class="nav-cta">Reserve a Table</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Rue des Amoureux, Paris</div>
+    <h1>Café du <em>Paradis</em></h1>
+    <p class="hero-tagline">"A Little Taste of Paradise."</p>
+    <div class="hero-buttons">
+      <a href="#reservations" class="btn btn-gold">Reserve a Table</a>
+      <a href="#menu" class="btn btn-outline">View Our Menu</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ================= OUR STORY ================= -->
+<section class="story" id="story">
+  <div class="container story-grid">
+    <div class="story-images reveal">
+      <img class="story-img-1" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=900&auto=format&fit=crop" alt="Interior of Café du Paradis with warm lighting">
+      <img class="story-img-2" src="https://images.unsplash.com/photo-1509785307050-d4066910ec1e?q=80&w=700&auto=format&fit=crop" alt="Barista preparing coffee">
+    </div>
+    <div class="story-text reveal reveal-delay-1">
+      <span class="eyebrow">Our Story</span>
+      <h2>A hidden corner where Paris slows down</h2>
+      <p>Café du Paradis began in <em>2014</em> in a sun-warmed courtyard off a quiet street, where an old bakery once stood. We kept its bones — the worn stone floor, the tall shuttered windows — and filled it with the smell of fresh croissants and slow-drip coffee.</p>
+      <p>Every cup we pour and every plate we set down carries a small piece of that first morning: the belief that a café should feel like a pause, not a stop. Here, time moves the way it does over a long breakfast with someone you love.</p>
+      <div class="story-signature">— The Café du Paradis family</div>
+    </div>
+  </div>
+  <div class="sprig" style="margin-top:90px;">
+    <svg viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#C9A15C" stroke-width="1.2">
+      <path d="M2 20 H70"/><path d="M130 20 H198"/>
+      <circle cx="100" cy="20" r="4"/>
+      <path d="M85 20 Q92 8 100 20 Q108 8 115 20" />
+      <path d="M78 20 Q84 30 78 34" /><path d="M122 20 Q116 30 122 34" />
+    </svg>
+  </div>
+</section>
+
+<!-- ================= SIGNATURE DRINKS ================= -->
+<section class="signatures" id="signatures">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">✨ House Favorites</span>
+      <h2>Signature Specials</h2>
+      <p>Born in our kitchen, loved across Paris — the drinks only Café du Paradis makes this way.</p>
+    </div>
+    <div class="sig-scroll reveal reveal-delay-1">
+      <div class="sig-card">
+        <div class="sig-card-img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=600&auto=format&fit=crop" alt="Café du Paradis Special Coffee"></div>
+        <div class="sig-card-body">
+          <h3>Café du Paradis Special</h3>
+          <p>Double espresso, house caramel, orange zest, whipped cream.</p>
+          <div class="sig-price">€6.50</div>
+        </div>
+      </div>
+      <div class="sig-card">
+        <div class="sig-card-img"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=600&auto=format&fit=crop" alt="Lavender Honey Latte"></div>
+        <div class="sig-card-body">
+          <h3>Lavender Honey Latte</h3>
+          <p>Steamed milk, wild honey, provençal lavender bloom.</p>
+          <div class="sig-price">€5.90</div>
+        </div>
+      </div>
+      <div class="sig-card">
+        <div class="sig-card-img"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600&auto=format&fit=crop" alt="Parisian Rose Latte"></div>
+        <div class="sig-card-body">
+          <h3>Parisian Rose Latte</h3>
+          <p>Rose petal syrup, velvet foam, a dusting of dried rosebuds.</p>
+          <div class="sig-price">€6.20</div>
+        </div>
+      </div>
+      <div class="sig-card">
+        <div class="sig-card-img"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=600&auto=format&fit=crop" alt="Pistachio Latte"></div>
+        <div class="sig-card-body">
+          <h3>Pistachio Latte</h3>
+          <p>Roasted pistachio cream, espresso, toasted nut crumble.</p>
+          <div class="sig-price">€6.10</div>
+        </div>
+      </div>
+      <div class="sig-card">
+        <div class="sig-card-img"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=600&auto=format&fit=crop" alt="Seasonal dessert"></div>
+        <div class="sig-card-body">
+          <h3>Seasonal Dessert Plate</h3>
+          <p>Chef's changing selection, always tied to the season.</p>
+          <div class="sig-price">€8.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Menu</span>
+      <h2>Everything We Pour &amp; Plate</h2>
+      <p>Filter by category to find your next favorite — from the espresso bar to the pastry case.</p>
+    </div>
+
+    <div class="menu-filters reveal reveal-delay-1">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="coffee">☕ Coffee</button>
+      <button class="filter-btn" data-filter="bakery">🥐 Bakery</button>
+      <button class="filter-btn" data-filter="desserts">🍰 Cakes &amp; Desserts</button>
+      <button class="filter-btn" data-filter="food">🥪 Food</button>
+      <button class="filter-btn" data-filter="beverages">🥤 Beverages</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>Moments Worth Savoring</h2>
+      <p>A glimpse inside Café du Paradis — golden light, quiet corners, and plates made to be photographed.</p>
+    </div>
+    <div class="gallery-grid reveal reveal-delay-1">
+      <div class="gallery-item g-tall" data-caption="Morning light on marble"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=700&auto=format&fit=crop" alt="Café interior"></div>
+      <div class="gallery-item" data-caption="Fresh from the oven"><img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=700&auto=format&fit=crop" alt="Croissants"></div>
+      <div class="gallery-item" data-caption="Espresso, always"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=700&auto=format&fit=crop" alt="Coffee cup"></div>
+      <div class="gallery-item g-wide" data-caption="Sunday brunch table"><img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?q=80&w=900&auto=format&fit=crop" alt="Brunch spread"></div>
+      <div class="gallery-item" data-caption="Rose and cream"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=700&auto=format&fit=crop" alt="Dessert plate"></div>
+      <div class="gallery-item g-tall" data-caption="Reading corner"><img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?q=80&w=700&auto=format&fit=crop" alt="Cozy seating"></div>
+      <div class="gallery-item g-wide" data-caption="Golden hour terrace"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=900&auto=format&fit=crop" alt="Terrace seating"></div>
+      <div class="gallery-item" data-caption="Macarons, always fresh"><img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?q=80&w=700&auto=format&fit=crop" alt="Macarons"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Reviews</span>
+      <h2>Kind Words From Our Table</h2>
+    </div>
+    <div class="review-track reveal reveal-delay-1" id="reviewTrack">
+      <div class="review-slide active">
+        <div class="review-stars">★★★★★</div>
+        <p>Every visit feels like stepping into a little pocket of Paris — the lavender latte alone is worth the trip.</p>
+        <div class="review-name">Camille R.</div>
+      </div>
+      <div class="review-slide">
+        <div class="review-stars">★★★★★</div>
+        <p>The croissants shatter exactly the way they should, and the staff remember your order by the second visit.</p>
+        <div class="review-name">Daniel M.</div>
+      </div>
+      <div class="review-slide">
+        <div class="review-stars">★★★★★</div>
+        <p>We booked a table for our anniversary and the rose latte and crème brûlée made the whole evening unforgettable.</p>
+        <div class="review-name">Sofia &amp; Hugo</div>
+      </div>
+      <div class="review-slide">
+        <div class="review-stars">★★★★★</div>
+        <p>Quiet, warm, beautifully lit — my favorite place in the city to bring a book and disappear for an afternoon.</p>
+        <div class="review-name">Priya K.</div>
+      </div>
+    </div>
+    <div class="review-dots" id="reviewDots"></div>
+  </div>
+</section>
+
+<!-- ================= RESERVATIONS ================= -->
+<section class="reservations" id="reservations">
+  <div class="container res-grid">
+    <div class="res-text reveal">
+      <span class="eyebrow">Reservations</span>
+      <h2>Save Your Seat at Paradis</h2>
+      <p>Whether it's a quiet morning coffee or a celebration dinner, we'll have a table ready and warm for you.</p>
+      <div class="res-facts">
+        <div><b>Best For</b> Coffee dates, brunch, quiet work, celebrations</div>
+        <div><b>Group Size</b> 1 – 12 guests (larger, contact us directly)</div>
+        <div><b>Response</b> Confirmed within 2 hours during open hours</div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <form class="res-form" id="resForm">
+        <div id="resFormFields">
+          <div class="form-row">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label>Phone</label>
+              <input type="tel" placeholder="+33 ..." required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Date</label>
+              <input type="date" required>
+            </div>
+            <div class="field">
+              <label>Time</label>
+              <input type="time" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Guests</label>
+              <select required>
+                <option value="">Select</option>
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3–4 Guests</option>
+                <option>5–8 Guests</option>
+                <option>9+ Guests</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Occasion</label>
+              <select>
+                <option value="">Optional</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Business Meeting</option>
+                <option>Just Because</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Special Requests</label>
+            <textarea rows="3" placeholder="Window seat, allergies, celebration details..."></textarea>
+          </div>
+          <button type="submit" class="res-submit">Reserve My Table</button>
+        </div>
+        <div class="res-confirm" id="resConfirm">
+          <div class="sprig">
+            <svg viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#DCC08A" stroke-width="1.2">
+              <path d="M2 20 H70"/><path d="M130 20 H198"/>
+              <circle cx="100" cy="20" r="4"/>
+              <path d="M85 20 Q92 8 100 20 Q108 8 115 20" />
+              <path d="M78 20 Q84 30 78 34" /><path d="M122 20 Q116 30 122 34" />
+            </svg>
+          </div>
+          <h3>Merci ! Your table is requested.</h3>
+          <p>We'll confirm by phone shortly. À bientôt at Café du Paradis.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT US ================= -->
+<section class="visit" id="visit">
+  <div class="container visit-grid">
+    <div class="visit-map reveal">
+      <div class="pin"><div class="pin-dot"></div><div class="visit-map-label">Rue des Amoureux, Paris</div></div>
+    </div>
+    <div class="visit-info reveal reveal-delay-1">
+      <div class="visit-block">
+        <h4>Address</h4>
+        <p>12 Rue des Amoureux</p>
+        <p>75006 Paris, France</p>
+      </div>
+      <div class="visit-block">
+        <h4>Hours</h4>
+        <div class="visit-hours"><span>Mon – Fri</span><span>7:30 – 20:00</span></div>
+        <div class="visit-hours"><span>Saturday</span><span>8:00 – 21:00</span></div>
+        <div class="visit-hours"><span>Sunday</span><span>8:00 – 18:00</span></div>
+      </div>
+      <div class="visit-block">
+        <h4>Contact</h4>
+        <p>+33 1 42 00 00 00</p>
+        <p>bonjour@cafeduparadis.fr</p>
+        <div class="visit-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Pinterest">PT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo">Café du Paradis <small>A Little Taste of Paradise</small></a>
+        <p>A hidden Parisian café where exceptional coffee, delicate pastry, and unforgettable moments come together, one cup at a time.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Visit</h5>
+        <ul>
+          <li><a href="#visit">Address &amp; Hours</a></li>
+          <li><a href="#reservations">Reservations</a></li>
+          <li><a href="#">Private Events</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Follow</h5>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Café du Paradis. All rights reserved.</span>
+      <span>Made with warmth in Paris, France.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---------- Menu Data ----------
+const menuData = [
+  // Coffee
+  {cat:'coffee', name:'Espresso', desc:'Rich, concentrated shot of our house Arabica blend.', price:'€3.20'},
+  {cat:'coffee', name:'Americano', desc:'Espresso lengthened with hot water for a smooth cup.', price:'€3.60'},
+  {cat:'coffee', name:'Cappuccino', desc:'Espresso, steamed milk, and a deep layer of foam.', price:'€4.20'},
+  {cat:'coffee', name:'Latte', desc:'Espresso with silky steamed milk, lightly foamed.', price:'€4.50'},
+  {cat:'coffee', name:'Mocha', desc:'Espresso, steamed milk, and Valrhona dark chocolate.', price:'€4.90'},
+  {cat:'coffee', name:'Flat White', desc:'Double ristretto with velvety micro-foam milk.', price:'€4.60'},
+  {cat:'coffee', name:'Macchiato', desc:'Espresso "stained" with a touch of foamed milk.', price:'€3.80'},
+  {cat:'coffee', name:'Cold Brew', desc:'Steeped 18 hours for a smooth, low-acid finish.', price:'€4.80'},
+  {cat:'coffee', name:'Iced Coffee', desc:'Chilled house coffee over ice, lightly sweetened.', price:'€4.30'},
+  {cat:'coffee', name:'Affogato', desc:'A shot of hot espresso poured over vanilla gelato.', price:'€5.50'},
+
+  // Bakery
+  {cat:'bakery', name:'Butter Croissant', desc:'Laminated 36 hours for a shattering, golden crust.', price:'€3.50', tag:'Vegetarian'},
+  {cat:'bakery', name:'Pain au Chocolat', desc:'Buttery pastry folded around dark chocolate batons.', price:'€3.80', tag:'Vegetarian'},
+  {cat:'bakery', name:'Cinnamon Roll', desc:'Soft brioche swirl, brown sugar, cream cheese glaze.', price:'€4.50', tag:'Vegetarian'},
+  {cat:'bakery', name:'Blueberry Muffin', desc:'Tender crumb studded with wild blueberries.', price:'€3.90', tag:'Vegetarian'},
+  {cat:'bakery', name:'Danish Pastry', desc:'Flaky layers with seasonal fruit and almond cream.', price:'€4.20', tag:'Vegetarian'},
+  {cat:'bakery', name:'Fresh Baguette', desc:'Crackling crust, airy crumb, baked each morning.', price:'€2.80', tag:'Vegan'},
+  {cat:'bakery', name:'Buttermilk Pancakes', desc:'Stacked high with maple syrup and fresh berries.', price:'€8.50', tag:'Vegetarian'},
+  {cat:'bakery', name:'Belgian Waffles', desc:'Crisp outside, pillowy inside, whipped cream and fruit.', price:'€8.90', tag:'Vegetarian'},
+  {cat:'bakery', name:'French Toast', desc:'Brioche soaked in vanilla custard, caramelized.', price:'€8.20', tag:'Vegetarian'},
+
+  // Desserts
+  {cat:'desserts', name:'Classic Cheesecake', desc:'Creamy New York style with a buttery biscuit base.', price:'€6.50', tag:'Vegetarian'},
+  {cat:'desserts', name:'Red Velvet Cake', desc:'Cocoa sponge layered with cream cheese frosting.', price:'€6.80', tag:'Vegetarian'},
+  {cat:'desserts', name:'Chocolate Truffle Cake', desc:'Dense dark chocolate ganache, cocoa dusted.', price:'€7.00', tag:'Vegetarian'},
+  {cat:'desserts', name:'Black Forest Gateau', desc:'Chocolate sponge, cherries, kirsch cream.', price:'€7.20', tag:'Vegetarian'},
+  {cat:'desserts', name:'Tiramisu', desc:'Espresso-soaked ladyfingers, mascarpone cream.', price:'€6.90', tag:'Vegetarian'},
+  {cat:'desserts', name:'Crème Brûlée', desc:'Vanilla bean custard, brûléed sugar crust.', price:'€6.50', tag:'Vegetarian'},
+  {cat:'desserts', name:'French Macarons (3pc)', desc:'Rose, pistachio, and salted caramel shells.', price:'€5.50', tag:'Vegetarian'},
+  {cat:'desserts', name:'Chocolate Éclair', desc:'Choux pastry, vanilla cream, dark chocolate glaze.', price:'€5.20', tag:'Vegetarian'},
+  {cat:'desserts', name:'Seasonal Fruit Tart', desc:'Almond cream, pastry shell, glazed fresh fruit.', price:'€6.20', tag:'Vegetarian'},
+  {cat:'desserts', name:'Fudge Brownie', desc:'Dense, chewy, studded with walnuts.', price:'€5.00', tag:'Vegetarian'},
+  {cat:'desserts', name:'Butter Cookies', desc:'Hand-pressed shortbread, lightly sugared.', price:'€3.60', tag:'Vegetarian'},
+
+  // Food
+  {cat:'food', name:'Croque Monsieur', desc:'Grilled ham and gruyère, béchamel, golden crust.', price:'€9.50'},
+  {cat:'food', name:'Avocado Toast', desc:'Sourdough, smashed avocado, chili flake, lemon.', price:'€8.90', tag:'Vegan'},
+  {cat:'food', name:'Niçoise Salad', desc:'Tuna, egg, olives, green beans, baby potatoes.', price:'€10.50'},
+  {cat:'food', name:'Garden Salad', desc:'Seasonal greens, herbs, citrus vinaigrette.', price:'€8.50', tag:'Vegan'},
+  {cat:'food', name:'French Onion Soup', desc:'Caramelized onions, beef broth, gruyère crust.', price:'€8.20'},
+  {cat:'food', name:'Tomato Basil Soup', desc:'Slow-simmered tomato, fresh basil, cream swirl.', price:'€7.50', tag:'Vegetarian'},
+  {cat:'food', name:'Pasta al Pesto', desc:'Fresh basil pesto, parmesan, toasted pine nuts.', price:'€11.90', tag:'Vegetarian'},
+  {cat:'food', name:'Ratatouille', desc:'Slow-roasted provençal vegetables, herbs.', price:'€10.90', tag:'Vegan'},
+  {cat:'food', name:'Quiche Lorraine', desc:'Bacon, gruyère, custard in a buttery crust.', price:'€9.20'},
+  {cat:'food', name:'Vegan Buddha Bowl', desc:'Grains, roasted vegetables, tahini dressing.', price:'€10.50', tag:'Vegan'},
+
+  // Beverages
+  {cat:'beverages', name:'Matcha Latte', desc:'Ceremonial grade matcha, steamed milk.', price:'€5.20', tag:'Vegetarian'},
+  {cat:'beverages', name:'Selection of Teas', desc:'Earl Grey, Jasmine, Chamomile, Peppermint.', price:'€3.80', tag:'Vegan'},
+  {cat:'beverages', name:'Hot Chocolate', desc:'Melted dark chocolate, steamed milk, cream.', price:'€4.60', tag:'Vegetarian'},
+  {cat:'beverages', name:'Fresh Lemonade', desc:'Hand-pressed lemon, mint, sparkling water.', price:'€4.20', tag:'Vegan'},
+  {cat:'beverages', name:'Strawberry Smoothie', desc:'Fresh strawberries, yogurt, honey.', price:'€5.50', tag:'Vegetarian'},
+  {cat:'beverages', name:'Chocolate Milkshake', desc:'Belgian chocolate, vanilla gelato, whipped cream.', price:'€5.90', tag:'Vegetarian'},
+  {cat:'beverages', name:'Fresh Orange Juice', desc:'Cold-pressed, no added sugar.', price:'€4.50', tag:'Vegan'},
+  {cat:'beverages', name:'Garden Cooler', desc:'Cucumber, mint, lime, sparkling water.', price:'€4.40', tag:'Vegan'},
+];
+
+const menuGrid = document.getElementById('menuGrid');
+menuData.forEach((item, i) => {
+  const el = document.createElement('div');
+  el.className = 'menu-item show';
+  el.dataset.cat = item.cat;
+  el.style.transitionDelay = (i % 6) * 0.04 + 's';
+  el.innerHTML = `
+    <div class="menu-item-top"><h4>${item.name}</h4><span class="menu-item-price">${item.price}</span></div>
+    <p>${item.desc}</p>
+    ${item.tag ? `<span class="tag">${item.tag}</span>` : ''}
+  `;
+  menuGrid.appendChild(el);
+});
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.menu-item').forEach(item => {
+      const match = filter === 'all' || item.dataset.cat === filter;
+      item.classList.toggle('show', match);
+    });
+  });
+});
+
+// ---------- Sticky Header ----------
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ---------- Mobile Nav ----------
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// ---------- Reveal on Scroll ----------
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+  });
+}, {threshold:0.15});
+revealEls.forEach(el => io.observe(el));
+
+// ---------- Reviews Carousel ----------
+const slides = document.querySelectorAll('.review-slide');
+const dotsWrap = document.getElementById('reviewDots');
+slides.forEach((_, i) => {
+  const dot = document.createElement('span');
+  if (i === 0) dot.classList.add('active');
+  dot.addEventListener('click', () => showSlide(i));
+  dotsWrap.appendChild(dot);
+});
+let current = 0;
+function showSlide(i){
+  slides[current].classList.remove('active');
+  dotsWrap.children[current].classList.remove('active');
+  current = i;
+  slides[current].classList.add('active');
+  dotsWrap.children[current].classList.add('active');
+}
+setInterval(() => { showSlide((current + 1) % slides.length); }, 5500);
+
+// ---------- Reservation Form ----------
+const resForm = document.getElementById('resForm');
+resForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('resFormFields').style.display = 'none';
+  document.getElementById('resConfirm').classList.add('show');
+});
+</script>
+</body>
+</html>
